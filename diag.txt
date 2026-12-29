@@ -1,0 +1,77 @@
+=== FRONTEND .env ===
+# URL of the Laravel API (leave empty to use built-in mock data)
+# Example: http://localhost:8000/api/v1
+VITE_API_BASE_URL=http://127.0.0.1:8000/api/v1
+FRONTEND_URL=http://localhost:3000,http://127.0.0.1:3000,http://localhost:3001=== BACKEND .env, safe lines only ===
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost:8000
+FRONTEND_URL=http://localhost:3000,http://127.0.0.1:3000
+DB_CONNECTION=sqlite
+=== MIGRATIONS ===
+0001_01_01_000000_create_users_table.php
+0001_01_01_000001_create_cache_table.php
+0001_01_01_000002_create_jobs_table.php
+2026_10_07_000001_create_ecommerce_tables.php
+2026_10_07_000002_create_newsletter_subscribers_table.php
+2026_12_05_000001_add_shop_fields_to_users_table.php
+2026_12_11_054631_create_personal_access_tokens_table.php
+=== TEST REGISTER ===
+HTTP/1.1 201 Created
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.11
+Cache-Control: no-cache, private
+Date: Sun, 13 Dec 2026 05:20:17 GMT
+Content-Type: application/json
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+X-RateLimit-Limit: 5
+X-RateLimit-Remaining: 4
+Access-Control-Allow-Origin: http://localhost:3000
+Vary: Origin
+
+{"success":true,"data":{"token":"1|carryon_cdKPxp3TuxP8I7YbTks0FkpFsJKJv18vm1oqUiiq64c7239b","user":{"id":1,"name":"Diag","phone":"015999888","email":null,"role":"buyer","seller_status":null,"telegram_connected":false,"telegram_username":null,"created_at":"2026-12-13T05:20:16.000000Z"}}}
+=== LARAVEL LOG ===
+#16 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php(2926): Illuminate/Database/Eloquent/Model->__call('create', Array)
+#17 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/database/seeders/DatabaseSeeder.php(47): Illuminate/Database/Eloquent/Model::__callStatic('create', Array)
+#18 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Database/Seeders/DatabaseSeeder->run()
+#19 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::{closure:Illuminate/Container/BoundMethod::call():34}()
+#20 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(94): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#21 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(34): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#22 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#23 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Database/Seeder.php(178): Illuminate/Container/Container->call(Array, Array)
+#24 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Database/Seeder.php(185): Illuminate/Database/Seeder->{closure:Illuminate/Database/Seeder::__invoke():177}()
+#25 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Database/Console/Seeds/SeedCommand.php(89): Illuminate/Database/Seeder->__invoke()
+#26 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Concerns/GuardsAttributes.php(189): Illuminate/Database/Console/Seeds/SeedCommand->{closure:Illuminate/Database/Console/Seeds/SeedCommand::handle():88}()
+#27 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Database/Console/Seeds/SeedCommand.php(88): Illuminate/Database/Eloquent/Model::unguarded(Object(Closure))
+#28 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Database/Console/Seeds/SeedCommand->handle()
+#29 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::{closure:Illuminate/Container/BoundMethod::call():34}()
+#30 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(94): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#31 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(34): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#32 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#33 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Console/Command.php(292): Illuminate/Container/Container->call(Array)
+#34 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/symfony/console/Command/Command.php(313): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArrayInput), Object(Illuminate/Console/OutputStyle))
+#35 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Console/Command.php(261): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArrayInput), Object(Illuminate/Console/OutputStyle))
+#36 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(63): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArrayInput), Object(Illuminate/Console/OutputStyle))
+#37 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php(28): Illuminate/Console/Command->runCommand('db:seed', Array, Object(Illuminate/Console/OutputStyle))
+#38 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php(136): Illuminate/Console/Command->call('db:seed', Array)
+#39 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php(112): Illuminate/Database/Console/Migrations/FreshCommand->runSeeder(NULL)
+#40 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Database/Console/Migrations/FreshCommand->handle()
+#41 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::{closure:Illuminate/Container/BoundMethod::call():34}()
+#42 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(94): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#43 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(34): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#44 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Container/Container.php(799): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#45 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Console/Command.php(292): Illuminate/Container/Container->call(Array)
+#46 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/symfony/console/Command/Command.php(313): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#47 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Console/Command.php(261): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#48 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/symfony/console/Application.php(1203): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#49 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/symfony/console/Application.php(433): Symfony/Component/Console/Application->doRunCommand(Object(Illuminate/Database/Console/Migrations/FreshCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#50 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/symfony/console/Application.php(228): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#51 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(206): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#52 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1232): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#53 C:/Data from drive D/Data/CarryOn/carryon-fullstack-js (1)/backend/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#54 {main}
+"} 

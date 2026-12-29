@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+/* Shared page background (light mode). Use as `bg-page` or var(--color-page). */
+@theme static {
+  --color-page: #EFEAE4;
+  /* Large phones (390px+). Components already used `xs:` but it was never defined. */
+  --breakpoint-xs: 375px;
+}
+
+/* Hide a scrollbar but keep the area scrollable (category pills, tab rows). */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Never scroll sideways. `clip` (not `hidden`) keeps the sticky navbar working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Phones and tablets: 16px form text, so iOS does not zoom in on focus.
+   Unlayered on purpose, so it wins over text-xs / text-sm utilities. */
+@media (max-width: 1023.98px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* A 44x44px tap area around a smaller icon button, without changing its look.
+   In the components layer so utilities such as `absolute` still win. */
+@layer components {
+  .tap-44 {
+    position: relative;
+  }
+  .tap-44::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: #2D2424;
+    background-color: var(--color-page);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Khmer font support */
+  [data-lang="km"],
+  [data-lang="km"] body,
+  [data-lang="km"] button,
+  [data-lang="km"] input,
+  [data-lang="km"] select,
+  [data-lang="km"] textarea {
+    font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  [data-lang="km"] h1,
+  [data-lang="km"] h2,
+  [data-lang="km"] h3,
+  [data-lang="km"] .font-serif {
+    font-family: 'Kantumruy Pro', 'Playfair Display', serif;
+    letter-spacing: -0.01em;
+  }
+
+  [data-lang="km"] .font-script {
+    font-family: 'Kantumruy Pro', cursive;
+    font-style: italic;
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .font-script {
+    font-family: 'Marck Script', cursive;
+  }
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-1deg);
+  }
+}
+
+@keyframes floatSoft {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pulseSubtle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.92;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-soft {
+  animation: floatSoft 5s ease-in-out infinite;
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 2.5s ease-in-out infinite;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1ede8;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4c5bb;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #bba79c;
+}
+
+/* ------------------------------------------------------------------
+   Dark mode for drawers and modals (cart, wishlist, checkout, account,
+   contact). These panels use fixed light colours, so in dark mode we
+   remap them here instead of duplicating every class in the JSX.
+   ------------------------------------------------------------------ */
+.dark .modal-panel {
+  color-scheme: dark;
+  background-color: #1f1717;
+  border-color: #3d2e2e;
+  color: #f2e9e4;
+}
+.dark .modal-panel .bg-white,
+.dark .modal-panel .bg-\[\#FAF8F5\],
+.dark .modal-panel .bg-\[\#FAF6F1\],
+.dark .modal-panel .bg-\[\#FAF5F0\],
+.dark .modal-panel .bg-\[\#F6EDE8\],
+.dark .modal-panel .bg-\[\#EFE4DC\] {
+  background-color: #2a2020;
+}
+.dark .modal-panel .bg-\[\#FAF2EF\] {
+  background-color: #3a2828;
+}
+.dark .modal-panel .bg-\[\#EAF5EC\] {
+  background-color: #1e3324;
+}
+.dark .modal-panel .bg-\[\#FCEEEE\] {
+  background-color: #3a1f1f;
+}
+.dark .modal-panel .bg-\[\#2B2323\] {
+  background-color: #4a3838;
+}
+.dark .modal-panel .text-\[\#2B2323\],
+.dark .modal-panel .text-\[\#4A3E38\],
+.dark .modal-panel .text-\[\#5D4E47\],
+.dark .modal-panel .text-\[\#695850\] {
+  color: #f2e9e4;
+}
+.dark .modal-panel .text-\[\#8A7C76\],
+.dark .modal-panel .text-\[\#887770\],
+.dark .modal-panel .text-\[\#887870\],
+.dark .modal-panel .text-\[\#8C7D75\],
+.dark .modal-panel .text-\[\#7E6F67\],
+.dark .modal-panel .text-\[\#7D6E66\],
+.dark .modal-panel .text-\[\#7A6B63\],
+.dark .modal-panel .text-\[\#77665E\],
+.dark .modal-panel .text-\[\#6F6058\] {
+  color: #b8a9a2;
+}
+.dark .modal-panel .text-\[\#A35C5C\],
+.dark .modal-panel .text-\[\#844F4F\] {
+  color: #e49e9e;
+}
+.dark .modal-panel .text-\[\#8A3B3B\] {
+  color: #f0a8a8;
+}
+.dark .modal-panel .text-\[\#2F6D3E\],
+.dark .modal-panel .text-\[\#4E7D59\] {
+  color: #8fd19e;
+}
+.dark .modal-panel [class*='border-[#E'],
+.dark .modal-panel [class*='border-[#D'],
+.dark .modal-panel [class*='border-[#F'] {
+  border-color: #3d2e2e;
+}
+/* Seller dashboard palette (cream / espresso / cocoa) in dark mode */
+.dark .seller-ui.bg-\[\#FAF7F2\] {
+  background-color: #1f1717;
+}
+.dark .seller-ui .bg-\[\#FAF7F2\],
+.dark .seller-ui .bg-\[\#FCFAF8\],
+.dark .seller-ui .bg-\[\#F3ECE4\] {
+  background-color: #2a2020;
+}
+.dark .seller-ui .bg-\[\#ECE3D9\] {
+  background-color: #4a3838;
+}
+.dark .seller-ui .bg-\[\#6B4E3D\] {
+  background-color: #8a654c;
+}
+.dark .seller-ui .divide-\[\#F3ECE4\] > :not(:last-child),
+.dark .seller-ui .border-\[\#F3ECE4\] {
+  border-color: #3d2e2e;
+}
+.dark .seller-ui nav .bg-\[\#FAF7F2\] {
+  background-color: #f2e9e4;
+}
+.dark .seller-ui nav.bg-\[\#2C1E16\] {
+  background-color: #140e0b;
+}
+.dark .seller-ui .text-\[\#2C1E16\]:not(nav *),
+.dark .seller-ui .text-\[\#4A3D35\] {
+  color: #f2e9e4;
+}
+.dark .seller-ui .text-\[\#6E5F55\] {
+  color: #b8a9a2;
+}
+.dark .seller-ui .text-\[\#6B4E3D\] {
+  color: #d9b99c;
+}
+.dark .modal-panel input,
+.dark .modal-panel select,
+.dark .modal-panel textarea {
+  background-color: #2a2020;
+  color: #f2e9e4;
+}

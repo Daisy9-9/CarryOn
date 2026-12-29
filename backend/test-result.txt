@@ -1,0 +1,291 @@
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Unit\ExampleTest[39m
+  [32;1m✓[39;22m[90m [39m[90mthat true is true[39m
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\AuthAndTelegramTest[39m
+  [31;1m⨯[39;22m[90m [39m[90mregister with phone and role returns token[39m[90m                                                                                                [39m [90m0.43s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mregister rejects invalid role and duplicate phone[39m[90m                                                                                         [39m [90m0.06s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mlogin with phone and password[39m[90m                                                                                                             [39m [90m0.02s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mtelegram link and bot start connects the account[39m[90m                                                                                          [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mexpired link does not connect[39m[90m                                                                                                             [39m [90m0.04s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mwebhook requires secret[39m[90m                                                                                                                   [39m [90m0.02s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\ExampleTest[39m
+  [32;1m✓[39;22m[90m [39m[90mthe application returns a successful response[39m[90m                                                                                             [39m [90m0.04s[39m  
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\OrderApiTest[39m
+  [31;1m⨯[39;22m[90m [39m[90morder total uses database prices not client prices[39m
+  [31;1m⨯[39;22m[90m [39m[90mguest cannot place an order[39m
+  [31;1m⨯[39;22m[90m [39m[90morder belongs to the logged in user and shows in my orders[39m
+  [31;1m⨯[39;22m[90m [39m[90mreceipt is sent to telegram when connected[39m
+  [31;1m⨯[39;22m[90m [39m[90morder with unknown product is rejected[39m
+  [31;1m⨯[39;22m[90m [39m[90morder with invalid size is rejected[39m
+  [31;1m⨯[39;22m[90m [39m[90mempty order is rejected[39m
+  [31;1m⨯[39;22m[90m [39m[90morder lookup does not expose phone or address[39m
+  [31;1m⨯[39;22m[90m [39m[90mper page is capped[39m
+  [31m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthAndTelegramTest[22m [90m>[39m register with phone and role returns token                               [41;1m BindingResolutionException [49;22m  
+[39;1m  Target class [App\Http\Middleware\SecurityHeaders] does not exist.[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Container\Container.php[39m:[32m1147[39m
+    1143▕ 
+    1144▕         try {
+    1145▕             $reflector = new ReflectionClass($concrete);
+    1146▕         } catch (ReflectionException $e) {
+  ➜ 1147▕             throw new BindingResolutionException("Target class [$concrete] does not exist.", 0, $e);
+    1148▕         }
+    1149▕ 
+    1150▕         // If the type is not instantiable, the developer is attempting to resolve
+    1151▕         // an abstract type such as an Interface or Abstract Class and there is
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Container\Container.php[39;22m:[39;1m1147[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Container\Container.php[39;22m:[39;1m1145[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("Class "App\Http\Middleware\SecurityHeaders" does not exist")[39m
+
+  [31m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthAndTelegramTest[22m [90m>[39m register rejects invalid role and duplicate phone                        [41;1m BindingResolutionException [49;22m  
+[39;1m  Target class [App\Http\Middleware\SecurityHeaders] does not exist.[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Container\Container.php[39m:[32m1147[39m
+    1143▕ 
+    1144▕         try {
+    1145▕             $reflector = new ReflectionClass($concrete);
+    1146▕         } catch (ReflectionException $e) {
+  ➜ 1147▕             throw new BindingResolutionException("Target class [$concrete] does not exist.", 0, $e);
+    1148▕         }
+    1149▕ 
+    1150▕         // If the type is not instantiable, the developer is attempting to resolve
+    1151▕         // an abstract type such as an Interface or Abstract Class and there is
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Container\Container.php[39;22m:[39;1m1147[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Container\Container.php[39;22m:[39;1m1145[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("Class "App\Http\Middleware\SecurityHeaders" does not exist")[39m
+
+  [31m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthAndTelegramTest[22m [90m>[39m login with phone and password                                            [41;1m BindingResolutionException [49;22m  
+[39;1m  Target class [App\Http\Middleware\SecurityHeaders] does not exist.[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Container\Container.php[39m:[32m1147[39m
+    1143▕ 
+    1144▕         try {
+    1145▕             $reflector = new ReflectionClass($concrete);
+    1146▕         } catch (ReflectionException $e) {
+  ➜ 1147▕             throw new BindingResolutionException("Target class [$concrete] does not exist.", 0, $e);
+    1148▕         }
+    1149▕ 
+    1150▕         // If the type is not instantiable, the developer is attempting to resolve
+    1151▕         // an abstract type such as an Interface or Abstract Class and there is
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Container\Container.php[39;22m:[39;1m1147[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Container\Container.php[39;22m:[39;1m1145[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("Class "App\Http\Middleware\SecurityHeaders" does not exist")[39m
+
+  [31m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthAndTelegramTest[22m [90m>[39m telegram link and bot start connects the account                         [41;1m BindingResolutionException [49;22m  
+[39;1m  Target class [App\Http\Middleware\SecurityHeaders] does not exist.[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Container\Container.php[39m:[32m1147[39m
+    1143▕ 
+    1144▕         try {
+    1145▕             $reflector = new ReflectionClass($concrete);
+    1146▕         } catch (ReflectionException $e) {
+  ➜ 1147▕             throw new BindingResolutionException("Target class [$concrete] does not exist.", 0, $e);
+    1148▕         }
+    1149▕ 
+    1150▕         // If the type is not instantiable, the developer is attempting to resolve
+    1151▕         // an abstract type such as an Interface or Abstract Class and there is
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Container\Container.php[39;22m:[39;1m1147[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Container\Container.php[39;22m:[39;1m1145[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("Class "App\Http\Middleware\SecurityHeaders" does not exist")[39m
+
+  [31m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\AuthAndTelegramTest[22m [90m>[39m webhook requires secret                                                  [41;1m BindingResolutionException [49;22m  
+[39;1m  Target class [App\Http\Middleware\SecurityHeaders] does not exist.[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Container\Container.php[39m:[32m1147[39m
+    1143▕ 
+    1144▕         try {
+    1145▕             $reflector = new ReflectionClass($concrete);
+    1146▕         } catch (ReflectionException $e) {
+  ➜ 1147▕             throw new BindingResolutionException("Target class [$concrete] does not exist.", 0, $e);
+    1148▕         }
+    1149▕ 
+    1150▕         // If the type is not instantiable, the developer is attempting to resolve
+    1151▕         // an abstract type such as an Interface or Abstract Class and there is
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Container\Container.php[39;22m:[39;1m1147[39;22m
+
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Container\Container.php[39;22m:[39;1m1145[39;22m
+  [90m    NunoMaduro\Collision\Exceptions\TestException::("Class "App\Http\Middleware\SecurityHeaders" does not exist")[39m
+
+  [31m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\OrderApiTest[22m [90m>[39m order total uses database prices not client prices                                  [41;1m ModelNotFoundException [49;22m  
+[39;1m  No query results for model [App\Models\User].[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php[39m:[32m826[39m
+    822▕         if (! is_null($model = $this->first($columns))) {
+    823▕             return $model;
+    824▕         }
+    825▕ 
+  ➜ 826▕         throw (new ModelNotFoundException)->setModel($this->model::class);
+    827▕     }
+    828▕ 
+    829▕     /**
+    830▕      * Execute the query and get the first result or call a callback.
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php[39;22m:[39;1m826[39;22m
+  [33m2   [39m[39;1mtests\Feature\OrderApiTest.php[39;22m:[39;1m23[39;22m
+
+  [31m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\OrderApiTest[22m [90m>[39m guest cannot place an order                                                         [41;1m ModelNotFoundException [49;22m  
+[39;1m  No query results for model [App\Models\User].[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php[39m:[32m826[39m
+    822▕         if (! is_null($model = $this->first($columns))) {
+    823▕             return $model;
+    824▕         }
+    825▕ 
+  ➜ 826▕         throw (new ModelNotFoundException)->setModel($this->model::class);
+    827▕     }
+    828▕ 
+    829▕     /**
+    830▕      * Execute the query and get the first result or call a callback.
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php[39;22m:[39;1m826[39;22m
+  [33m2   [39m[39;1mtests\Feature\OrderApiTest.php[39;22m:[39;1m23[39;22m
+
+  [31m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\OrderApiTest[22m [90m>[39m order belongs to the logged in user and shows in my orders                          [41;1m ModelNotFoundException [49;22m  
+[39;1m  No query results for model [App\Models\User].[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php[39m:[32m826[39m
+    822▕         if (! is_null($model = $this->first($columns))) {
+    823▕             return $model;
+    824▕         }
+    825▕ 
+  ➜ 826▕         throw (new ModelNotFoundException)->setModel($this->model::class);
+    827▕     }
+    828▕ 
+    829▕     /**
+    830▕      * Execute the query and get the first result or call a callback.
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php[39;22m:[39;1m826[39;22m
+  [33m2   [39m[39;1mtests\Feature\OrderApiTest.php[39;22m:[39;1m23[39;22m
+
+  [31m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\OrderApiTest[22m [90m>[39m receipt is sent to telegram when connected                                          [41;1m ModelNotFoundException [49;22m  
+[39;1m  No query results for model [App\Models\User].[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php[39m:[32m826[39m
+    822▕         if (! is_null($model = $this->first($columns))) {
+    823▕             return $model;
+    824▕         }
+    825▕ 
+  ➜ 826▕         throw (new ModelNotFoundException)->setModel($this->model::class);
+    827▕     }
+    828▕ 
+    829▕     /**
+    830▕      * Execute the query and get the first result or call a callback.
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php[39;22m:[39;1m826[39;22m
+  [33m2   [39m[39;1mtests\Feature\OrderApiTest.php[39;22m:[39;1m23[39;22m
+
+  [31m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\OrderApiTest[22m [90m>[39m order with unknown product is rejected                                              [41;1m ModelNotFoundException [49;22m  
+[39;1m  No query results for model [App\Models\User].[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php[39m:[32m826[39m
+    822▕         if (! is_null($model = $this->first($columns))) {
+    823▕             return $model;
+    824▕         }
+    825▕ 
+  ➜ 826▕         throw (new ModelNotFoundException)->setModel($this->model::class);
+    827▕     }
+    828▕ 
+    829▕     /**
+    830▕      * Execute the query and get the first result or call a callback.
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php[39;22m:[39;1m826[39;22m
+  [33m2   [39m[39;1mtests\Feature\OrderApiTest.php[39;22m:[39;1m23[39;22m
+
+  [31m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\OrderApiTest[22m [90m>[39m order with invalid size is rejected                                                 [41;1m ModelNotFoundException [49;22m  
+[39;1m  No query results for model [App\Models\User].[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php[39m:[32m826[39m
+    822▕         if (! is_null($model = $this->first($columns))) {
+    823▕             return $model;
+    824▕         }
+    825▕ 
+  ➜ 826▕         throw (new ModelNotFoundException)->setModel($this->model::class);
+    827▕     }
+    828▕ 
+    829▕     /**
+    830▕      * Execute the query and get the first result or call a callback.
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php[39;22m:[39;1m826[39;22m
+  [33m2   [39m[39;1mtests\Feature\OrderApiTest.php[39;22m:[39;1m23[39;22m
+
+  [31m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\OrderApiTest[22m [90m>[39m empty order is rejected                                                             [41;1m ModelNotFoundException [49;22m  
+[39;1m  No query results for model [App\Models\User].[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php[39m:[32m826[39m
+    822▕         if (! is_null($model = $this->first($columns))) {
+    823▕             return $model;
+    824▕         }
+    825▕ 
+  ➜ 826▕         throw (new ModelNotFoundException)->setModel($this->model::class);
+    827▕     }
+    828▕ 
+    829▕     /**
+    830▕      * Execute the query and get the first result or call a callback.
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php[39;22m:[39;1m826[39;22m
+  [33m2   [39m[39;1mtests\Feature\OrderApiTest.php[39;22m:[39;1m23[39;22m
+
+  [31m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\OrderApiTest[22m [90m>[39m order lookup does not expose phone or address                                       [41;1m ModelNotFoundException [49;22m  
+[39;1m  No query results for model [App\Models\User].[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php[39m:[32m826[39m
+    822▕         if (! is_null($model = $this->first($columns))) {
+    823▕             return $model;
+    824▕         }
+    825▕ 
+  ➜ 826▕         throw (new ModelNotFoundException)->setModel($this->model::class);
+    827▕     }
+    828▕ 
+    829▕     /**
+    830▕      * Execute the query and get the first result or call a callback.
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php[39;22m:[39;1m826[39;22m
+  [33m2   [39m[39;1mtests\Feature\OrderApiTest.php[39;22m:[39;1m23[39;22m
+
+  [31m──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\OrderApiTest[22m [90m>[39m per page is capped                                                                  [41;1m ModelNotFoundException [49;22m  
+[39;1m  No query results for model [App\Models\User].[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php[39m:[32m826[39m
+    822▕         if (! is_null($model = $this->first($columns))) {
+    823▕             return $model;
+    824▕         }
+    825▕ 
+  ➜ 826▕         throw (new ModelNotFoundException)->setModel($this->model::class);
+    827▕     }
+    828▕ 
+    829▕     /**
+    830▕      * Execute the query and get the first result or call a callback.
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php[39;22m:[39;1m826[39;22m
+  [33m2   [39m[39;1mtests\Feature\OrderApiTest.php[39;22m:[39;1m23[39;22m
+
+
+  [90mTests:[39m    [31;1m14 failed[39;22m[90m,[39m[39m [39m[32;1m3 passed[39;22m[90m (3 assertions)[39m
+  [90mDuration:[39m [39m1.28s[39m
+
