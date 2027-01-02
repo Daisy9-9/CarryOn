@@ -10,6 +10,11 @@ An online boutique for handbags, shoes and bag charms, built for customers in Ca
 - **Telegram receipts:** users connect Telegram once, then every order receipt is sent to
   their chat, so they always have a copy even if they lose their phone or the website data
 
+## Tech Stack
+
+- **Frontend:** React (Vite)
+- **Backend:** Laravel (PHP)
+
 ## What you need to run
 
 | Terminal | Folder       | Command                         | What it is                              |
